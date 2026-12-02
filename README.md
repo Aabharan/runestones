@@ -1,4 +1,4 @@
-<img align="right" width="144" alt="Runestones rune" src="brand/runestones.png">
+<img align="right" width="144" alt="Arcane Moonstone, the Runestones logo" src="brand/runestones.png">
 
 # Runestones
 
