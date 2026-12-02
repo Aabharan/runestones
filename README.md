@@ -2,6 +2,8 @@
 
 # Runestones
 
+[Runestones landing page and waitlist](https://runestones.gableddingo3.chatgpt.site/#waitlist)
+
 Runestones is an **open-source compiler for Model Processing Units (MPUs)**.
 A Runestones MPU runs one trained model as a dedicated hardware circuit. The
 compiler turns binary weights into wire polarity and neuron thresholds into
