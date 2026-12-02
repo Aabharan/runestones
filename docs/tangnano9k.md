@@ -1,4 +1,4 @@
-# Tang Nano 9K prototype
+# Runestones MPU on the Tang Nano 9K
 
 The target is the Sipeed Tang Nano 9K, board revision 3674, with the
 GW1NR-LV9QN88PC6/I5 FPGA in the QN88P package. nextpnr and Apycula use the

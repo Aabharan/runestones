@@ -1,4 +1,4 @@
-# Prototype benchmarks
+# Runestones MPU benchmarks
 
 Measured on Apple Silicon on 2 December 2026 with Python 3.11.6 and the OSS CAD
 Suite release dated 2026-11-26. Icarus Verilog reported

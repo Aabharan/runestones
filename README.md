@@ -2,17 +2,24 @@
 
 # Runestones
 
-Runestones compiles small binary neural networks to hardware. Training exports
-weights and thresholds to JSON. The compiler emits synthesizable Verilog with
-weights encoded as wire polarity and constant thresholds. An FPGA bitstream
-configures the resulting circuit, which evaluates inputs without runtime weight
-reads. The longer-term target is a routable standard-cell ASIC.
+Runestones is an **open-source compiler for Model Processing Units (MPUs)**.
+A Runestones MPU runs one trained model as a dedicated hardware circuit. The
+compiler turns binary weights into wire polarity and neuron thresholds into
+constant logic. The resulting circuit evaluates inputs without runtime weight
+reads.
 
-The first FPGA target runs an 8-input, 16-hidden-neuron, 3-output binary
-classifier on a Sipeed Tang Nano 9K. Its USB serial interface accepts an input
-byte and returns a three-bit fault mask. The three onboard LEDs mirror the
-latest result. See the [benchmark report](docs/benchmarks.md) and
-[board instructions](docs/tangnano9k.md).
+## First MPU on FPGA
+
+The first MPU implements an 8-input, 16-hidden-neuron, 3-output binary
+classifier for the Sipeed Tang Nano 9K. Send one input byte over USB serial and
+the circuit returns a three-bit fault mask. The onboard LEDs mirror the result.
+
+The mapped design matched the exported model on all 256 inputs in simulation.
+The routed design met its 27 MHz timing constraint with zero block RAM. The
+registered inference core accepts one input per cycle. Programming and power
+measurements on a physical board are pending.
+
+[Benchmark report](docs/benchmarks.md) · [Board instructions](docs/tangnano9k.md)
 
 ## Build and test
 
@@ -62,4 +69,15 @@ synthetic inputs with three independently defined fault rules. The remaining
 64 inputs are held out for scoring. The HDL tests compare the exported model's
 responses over all 256 inputs.
 
-[MIT license](LICENSE).
+## Roadmap
+
+- Program the FPGA, verify all 256 inputs through the USB serial interface, and
+  measure throughput and power on the board.
+- Repeat the hardwired and stored-weight benchmarks on the physical board
+  before scaling to larger networks.
+- Use the model-specific RTL as input to a standard-cell ASIC flow. The first
+  Sky130 synthesis run provides a cell-area estimate. Placement, routing, and
+  physical verification are the next ASIC milestones.
+
+The Runestones compiler, reference model, RTL, and FPGA build flow are available
+under the [MIT license](LICENSE).
