@@ -2,7 +2,7 @@
 
 # Runestones
 
-[Runestones landing page and waitlist](https://runestones.dev/#waitlist)
+[Runestones landing page and update list](https://runestones.dev/#updates)
 
 Runestones is an **open-source compiler for Model Processing Units (MPUs)**.
 A Runestones MPU runs one trained model as a dedicated hardware circuit. The
